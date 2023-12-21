@@ -69,7 +69,7 @@ let site = Site2D { x, y };
 let altitude = terrain.get_altitude(&site);
 ```
 
-Note that this method uses natural neighbour interpolation (with the [naturalneighbor] package (https://crates.io/crates/naturalneighbor)) to interpolate the specific altitude between sites and takes approximately O(logN).
+Note that this method uses natural neighbour interpolation (with the [naturalneighbor](https://crates.io/crates/naturalneighbor) package) to interpolate the specific altitude between sites and takes approximately O(logN).
 
 Below is an example of using `get_altitude` to create an image of the generated terrain:
 
