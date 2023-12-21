@@ -12,7 +12,7 @@ You can try creating virtual terrain manually using the [fastlem web simulator](
 
 Terrain data is represented as a planar graph. This graph structure is used to compute all topographic simulations for terrain generation.
 
-For fastlem with 2D surface model, TerrainModel2DBulider constructs the graph from given sites as TerrainModel2D by computing a Delaunay triangulation. You can optionally use relaxate_sites to move the sites to approximately equal positions using Lloyd's algorithm.
+For fastlem with 2D surface model, `TerrainModel2DBulider` constructs the graph from given sites as `TerrainModel2D` by computing a Delaunay triangulation. You can optionally use `relaxate_sites` to move the sites to approximately equal positions using Lloyd's algorithm.
 
 ```rust
 let model = TerrainModel2DBulider::from_random_sites(num, bound_min, bound_max) // generate sites randomly
