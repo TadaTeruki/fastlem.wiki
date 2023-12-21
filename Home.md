@@ -46,7 +46,7 @@ See [Terrain Generation Overview](https://github.com/TadaTeruki/fastlem/wiki/Ter
 
 ### Get Altitudes
 
-Generally, you can get the sites and altitudes as vector by calling `[Terrain]::sites()` and `[Terrain]::altitudes()`.
+Generally you can get the sites and altitudes as vector by calling `[Terrain]::sites()` and `[Terrain]::altitudes()`.
 
 The indices of each vector correspond to each other.
 
@@ -69,7 +69,7 @@ let site = Site2D { x, y };
 let altitude = terrain.get_altitude(&site);
 ```
 
-Note that this method uses the natural neighbor interpolation to interpolate the specific altitude between registered sites and approximately require O(logN).
+Note that this method uses the natural neighbor interpolation (with package [naturalneighbor](https://crates.io/crates/naturalneighbor)) to interpolate the specific altitude between sites and approximately require O(logN).
 
 The following is an example of using `get_altitude` to create an image of the generated terrain:
 
@@ -101,6 +101,7 @@ for imgx in 0..img_width {
 image_buf.save("image.png").unwrap();
 ```
 
+If you want to know how to use the fastlem more, the [examples](https://github.com/TadaTeruki/fastlem/tree/main/examples) and [API Reference](https://docs.rs/fastlem/latest/fastlem/) are useful. Reading [landscape_evolution.rs](https://github.com/TadaTeruki/fastlem/blob/main/examples/landscape_evolution.rs) is recommended as the first step.
 
 ## Contibution
 
