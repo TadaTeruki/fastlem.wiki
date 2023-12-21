@@ -1,4 +1,4 @@
-# The fastlem Introduction
+# The Fastlem Introduction
 
 Welcome to the fastlem wiki.
 
