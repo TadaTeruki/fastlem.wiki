@@ -12,7 +12,7 @@ You can try manually creating virtual terrain for the [fastlem Web Simulator](ht
 
 Terrain data is represented as a planar graph. Each site has initial topographical parameters for input and altitudes for output.
 
-For fastlem (with 2D model), `TerrainModel2DBulider` constructs the graph from given sites as `TerrainModel2D` by computing Delaunay triangulation. You can optionally use `relaxate_sites` to relocate the sites to approximately evenly spaced positions by Lloyd's algorithm.
+For fastlem with 2D surface model, `TerrainModel2DBulider` constructs the graph from given sites as `TerrainModel2D` by computing Delaunay triangulation. You can optionally use `relaxate_sites` to relocate the sites to approximately evenly spaced positions by Lloyd's algorithm.
 
 ```rust
 let model = TerrainModel2DBulider::from_random_sites(num, bound_min, bound_max) // generate sites randomly
@@ -46,6 +46,60 @@ See [Terrain Generation Overview](https://github.com/TadaTeruki/fastlem/wiki/Ter
 
 ### Get Altitudes
 
+Generally, you can get the sites and altitudes as vector by calling `[Terrain]::sites()` and `[Terrain]::altitudes()`.
+
+The indices of each vector correspond to each other.
+
+```rust
+let sites = terrain.sites();
+let altitudes = terrain.altitudes();
+// print
+for i in 0..sites.len() {
+    println!(
+        "Site: ({}, {}), Altitude: {}",
+        sites[i].x, sites[i].y, altitudes[i]
+    );
+}
+```
+
+Also, with 2D surface model, you can query the altitude of specific location by calling `Terrain2D::get_altitude(Site2D)`.
+
+```rust
+let site = Site2D { x, y };
+let altitude = terrain.get_altitude(&site);
+```
+
+Note that this method uses the natural neighbor interpolation to interpolate the specific altitude between registered sites and approximately require O(logN).
+
+The following is an example of using `get_altitude` to create an image of the generated terrain:
+
+```rust
+let img_width = 500;
+let img_height = 500;
+
+let mut image_buf = image::RgbImage::new(img_width, img_height);
+// calculate the max altitude
+let max_altitude = terrain
+    .altitudes()
+    .iter()
+    .fold(std::f64::MIN, |acc, &n| n.max(acc));
+
+for imgx in 0..img_width {
+    for imgy in 0..img_height {
+        let x = bound_max.x * (imgx as f64 / img_width as f64);
+        let y = bound_max.y * (imgy as f64 / img_height as f64);
+        let site = Site2D { x, y };
+        let altitude = terrain.get_altitude(&site);
+        if let Some(altitude) = altitude {
+            let color = ((altitude / max_altitude) * 255.0) as u8;
+            // put grayscale pixel
+            image_buf.put_pixel(imgx as u32, imgy as u32, image::Rgb([color, color, color]));
+        }
+    }
+}
+
+image_buf.save("image.png").unwrap();
+```
 
 
 ## Contibution
@@ -54,4 +108,5 @@ See [Terrain Generation Overview](https://github.com/TadaTeruki/fastlem/wiki/Ter
 
 ## Reference
 
-[^saleve]:Steer, P.: Short communication: Analytical models for 2D landscape evolution, Earth Surf. Dynam., 9, 1239–1250, https://doi.org/10.5194/esurf-9-1239-2021, 2021. 
+[^saleve]Steer, P.: Short communication: Analytical models for 2D landscape evolution, Earth Surf. Dynam., 9, 1239–1250, https://doi.org/10.5194/esurf-9-1239-2021, 2021. 
+[^NNI]G.W. Lucas: A Fast and Accurate Algorithm for Natural Neighbor Interpolation. https://gwlucastrig.github.io/TinfourDocs/NaturalNeighborTinfourAlgorithm/index.html
