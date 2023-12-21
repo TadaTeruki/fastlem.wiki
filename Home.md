@@ -4,13 +4,13 @@ Welcome to the fastlem wiki.
 
 fastlem [/ˈfæstlɛm/] is a Rust library that provides methods for creating virtual terrains with plausible reliefs by simulating the erosion process.  The algorithm is based on the Landscape Evolution Model (LEM), but the parameters are abstracted for ease of use for creative purposes.
 
-You can try manually creating virtual terrain for the [fastlem Web Simulator](https://fastlem.peruki.dev/).
+You can try manually creating virtual terrain with the [fastlem Web Simulator](https://fastlem.peruki.dev/).
 
 ## Usage
 
 ### Graph Construction
 
-Terrain data is represented as a planar graph. Each site has initial topographical parameters for input and altitudes for output.
+Terrain data is represented as a planar graph. All topographical simulations for generating terrain are computed on this graph structure.
 
 For fastlem with 2D surface model, `TerrainModel2DBulider` constructs the graph from given sites as `TerrainModel2D` by computing Delaunay triangulation. You can optionally use `relaxate_sites` to relocate the sites to approximately evenly spaced positions by Lloyd's algorithm.
 
