@@ -14,7 +14,7 @@ You can try creating virtual terrain manually using the [fastlem web simulator](
 
 Terrain data is represented as a planar graph. This graph structure is used to compute all topographic simulations for terrain generation.
 
-For fastlem with 2D surface model, `TerrainModel2DBulider` constructs the graph from given sites as `TerrainModel2D` by computing a Delaunay triangulation. You can optionally use `relaxate_sites` to move the sites to approximately equal positions using Lloyd's algorithm.
+For fastlem with 2D model, `TerrainModel2DBulider` is required to construct the graph from given sites as `TerrainModel2D` by computing a Delaunay triangulation. You can optionally use `relaxate_sites` to move the sites to approximately equal positions using Lloyd's algorithm.
 
 ```rust
 let model = TerrainModel2DBulider::from_random_sites(num, bound_min, bound_max) // generate sites randomly
@@ -24,7 +24,9 @@ let model = TerrainModel2DBulider::from_random_sites(num, bound_min, bound_max) 
     .unwrap();
 ```
 
-Before starting terrain generation, initial topographic parameters should be assigned to each site. 
+### Create terrain generator
+
+Before starting terrain generation, `TerrainGenerator` is required to use the planer graph and assign the topographic parameters to each site.
 
 ```rust 
 let terrain_generator = TerrainGenerator::default()
@@ -35,6 +37,9 @@ let terrain_generator = TerrainGenerator::default()
             .collect::<_>(),
     );
 ```
+
+`is_outlet` is whether the site can be an outlet (includes oceans) or not. If `is_outlet`, the altitude will be always set 0.0 if the site is outlet.
+`erodibility` is how the erosion power affect to the site. This is the main parameter to determine the shape of the terrain.
 
 ### Generate Terrain
 
