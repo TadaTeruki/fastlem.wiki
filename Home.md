@@ -1,5 +1,7 @@
 # Introducing fastlem
 
+![Screenshot from 2023-12-31 06-26-41](https://github.com/TadaTeruki/fastlem/assets/69315285/acda665d-a761-483f-abc1-226469757453)
+
 Welcome to the fastlem wiki.
 
 fastlem [/ˈfæstlɛm/] is a Rust library that provides methods for creating virtual terrains with plausible relief by simulating the process of erosion.  The algorithm is based on the Landscape Evolution Model (LEM), but the parameters are abstracted for ease of use for creative purposes.
@@ -8,7 +10,7 @@ You can try creating virtual terrain manually using the [fastlem web simulator](
 
 ## Usage
 
-### Building a graph
+### Build a graph
 
 Terrain data is represented as a planar graph. This graph structure is used to compute all topographic simulations for terrain generation.
 
@@ -34,7 +36,7 @@ let terrain_generator = TerrainGenerator::default()
     );
 ```
 
-### Generating Terrain
+### Generate Terrain
 
 ```rust
 let terrain = terrain_generator.generate().unwrap();
