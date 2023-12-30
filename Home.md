@@ -38,7 +38,8 @@ let terrain_generator = TerrainGenerator::default()
     );
 ```
 
-`is_outlet` is whether the site can be an outlet (includes oceans) or not. If `is_outlet`, the altitude will be always set 0.0 if the site is outlet.
+`is_outlet` is whether the site can be an outlet (includes oceans) or not. If `is_outlet`, the altitude will be always set 0.0.
+
 `erodibility` is how the erosion power affect to the site. This is the main parameter to determine the shape of the terrain.
 
 ### Generate Terrain
